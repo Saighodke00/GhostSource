@@ -1,0 +1,352 @@
+
+lost_binary/mystery_game:     file format elf64-x86-64
+
+
+Disassembly of section .init:
+
+0000000000001000 <.init>:
+    1000:	f3 0f 1e fa          	endbr64
+    1004:	48 83 ec 08          	sub    rsp,0x8
+    1008:	48 8b 05 d9 2f 00 00 	mov    rax,QWORD PTR [rip+0x2fd9]        # 3fe8 <__isoc99_scanf@plt+0x2f38>
+    100f:	48 85 c0             	test   rax,rax
+    1012:	74 02                	je     1016 <__cxa_finalize@plt-0x5a>
+    1014:	ff d0                	call   rax
+    1016:	48 83 c4 08          	add    rsp,0x8
+    101a:	c3                   	ret
+
+Disassembly of section .plt:
+
+0000000000001020 <.plt>:
+    1020:	ff 35 82 2f 00 00    	push   QWORD PTR [rip+0x2f82]        # 3fa8 <__isoc99_scanf@plt+0x2ef8>
+    1026:	ff 25 84 2f 00 00    	jmp    QWORD PTR [rip+0x2f84]        # 3fb0 <__isoc99_scanf@plt+0x2f00>
+    102c:	0f 1f 40 00          	nop    DWORD PTR [rax+0x0]
+    1030:	f3 0f 1e fa          	endbr64
+    1034:	68 00 00 00 00       	push   0x0
+    1039:	e9 e2 ff ff ff       	jmp    1020 <__cxa_finalize@plt-0x50>
+    103e:	66 90                	xchg   ax,ax
+    1040:	f3 0f 1e fa          	endbr64
+    1044:	68 01 00 00 00       	push   0x1
+    1049:	e9 d2 ff ff ff       	jmp    1020 <__cxa_finalize@plt-0x50>
+    104e:	66 90                	xchg   ax,ax
+    1050:	f3 0f 1e fa          	endbr64
+    1054:	68 02 00 00 00       	push   0x2
+    1059:	e9 c2 ff ff ff       	jmp    1020 <__cxa_finalize@plt-0x50>
+    105e:	66 90                	xchg   ax,ax
+    1060:	f3 0f 1e fa          	endbr64
+    1064:	68 03 00 00 00       	push   0x3
+    1069:	e9 b2 ff ff ff       	jmp    1020 <__cxa_finalize@plt-0x50>
+    106e:	66 90                	xchg   ax,ax
+
+Disassembly of section .plt.got:
+
+0000000000001070 <__cxa_finalize@plt>:
+    1070:	f3 0f 1e fa          	endbr64
+    1074:	ff 25 7e 2f 00 00    	jmp    QWORD PTR [rip+0x2f7e]        # 3ff8 <__isoc99_scanf@plt+0x2f48>
+    107a:	66 0f 1f 44 00 00    	nop    WORD PTR [rax+rax*1+0x0]
+
+Disassembly of section .plt.sec:
+
+0000000000001080 <puts@plt>:
+    1080:	f3 0f 1e fa          	endbr64
+    1084:	ff 25 2e 2f 00 00    	jmp    QWORD PTR [rip+0x2f2e]        # 3fb8 <__isoc99_scanf@plt+0x2f08>
+    108a:	66 0f 1f 44 00 00    	nop    WORD PTR [rax+rax*1+0x0]
+
+0000000000001090 <__stack_chk_fail@plt>:
+    1090:	f3 0f 1e fa          	endbr64
+    1094:	ff 25 26 2f 00 00    	jmp    QWORD PTR [rip+0x2f26]        # 3fc0 <__isoc99_scanf@plt+0x2f10>
+    109a:	66 0f 1f 44 00 00    	nop    WORD PTR [rax+rax*1+0x0]
+
+00000000000010a0 <__printf_chk@plt>:
+    10a0:	f3 0f 1e fa          	endbr64
+    10a4:	ff 25 1e 2f 00 00    	jmp    QWORD PTR [rip+0x2f1e]        # 3fc8 <__isoc99_scanf@plt+0x2f18>
+    10aa:	66 0f 1f 44 00 00    	nop    WORD PTR [rax+rax*1+0x0]
+
+00000000000010b0 <__isoc99_scanf@plt>:
+    10b0:	f3 0f 1e fa          	endbr64
+    10b4:	ff 25 16 2f 00 00    	jmp    QWORD PTR [rip+0x2f16]        # 3fd0 <__isoc99_scanf@plt+0x2f20>
+    10ba:	66 0f 1f 44 00 00    	nop    WORD PTR [rax+rax*1+0x0]
+
+Disassembly of section .text:
+
+00000000000010c0 <.text>:
+    10c0:	f3 0f 1e fa          	endbr64
+    10c4:	53                   	push   rbx
+    10c5:	48 8d 3d 90 0f 00 00 	lea    rdi,[rip+0xf90]        # 205c <__isoc99_scanf@plt+0xfac>
+    10cc:	48 8d 1d a4 0f 00 00 	lea    rbx,[rip+0xfa4]        # 2077 <__isoc99_scanf@plt+0xfc7>
+    10d3:	48 83 ec 20          	sub    rsp,0x20
+    10d7:	64 48 8b 04 25 28 00 	mov    rax,QWORD PTR fs:0x28
+    10de:	00 00 
+    10e0:	48 89 44 24 18       	mov    QWORD PTR [rsp+0x18],rax
+    10e5:	31 c0                	xor    eax,eax
+    10e7:	e8 94 ff ff ff       	call   1080 <puts@plt>
+    10ec:	31 c0                	xor    eax,eax
+    10ee:	e8 3d 02 00 00       	call   1330 <__isoc99_scanf@plt+0x280>
+    10f3:	8b 35 23 2f 00 00    	mov    esi,DWORD PTR [rip+0x2f23]        # 401c <__isoc99_scanf@plt+0x2f6c>
+    10f9:	85 f6                	test   esi,esi
+    10fb:	7e 73                	jle    1170 <__isoc99_scanf@plt+0xc0>
+    10fd:	8b 0d 15 2f 00 00    	mov    ecx,DWORD PTR [rip+0x2f15]        # 4018 <__isoc99_scanf@plt+0x2f68>
+    1103:	85 c9                	test   ecx,ecx
+    1105:	7e 75                	jle    117c <__isoc99_scanf@plt+0xcc>
+    1107:	31 c0                	xor    eax,eax
+    1109:	48 89 e6             	mov    rsi,rsp
+    110c:	48 89 df             	mov    rdi,rbx
+    110f:	e8 9c ff ff ff       	call   10b0 <__isoc99_scanf@plt>
+    1114:	83 f8 01             	cmp    eax,0x1
+    1117:	75 63                	jne    117c <__isoc99_scanf@plt+0xcc>
+    1119:	81 3c 24 61 74 74 61 	cmp    DWORD PTR [rsp],0x61747461
+    1120:	74 7e                	je     11a0 <__isoc99_scanf@plt+0xf0>
+    1122:	81 3c 24 64 65 66 65 	cmp    DWORD PTR [rsp],0x65666564
+    1129:	0f 84 c1 00 00 00    	je     11f0 <__isoc99_scanf@plt+0x140>
+    112f:	81 3c 24 68 65 61 6c 	cmp    DWORD PTR [rsp],0x6c616568
+    1136:	0f 84 cb 00 00 00    	je     1207 <__isoc99_scanf@plt+0x157>
+    113c:	81 3c 24 71 75 69 74 	cmp    DWORD PTR [rsp],0x74697571
+    1143:	0f 84 d2 00 00 00    	je     121b <__isoc99_scanf@plt+0x16b>
+    1149:	48 8d 3d 5a 0f 00 00 	lea    rdi,[rip+0xf5a]        # 20aa <__isoc99_scanf@plt+0xffa>
+    1150:	e8 2b ff ff ff       	call   1080 <puts@plt>
+    1155:	83 05 b4 2e 00 00 01 	add    DWORD PTR [rip+0x2eb4],0x1        # 4010 <__isoc99_scanf@plt+0x2f60>
+    115c:	8b 05 ba 2e 00 00    	mov    eax,DWORD PTR [rip+0x2eba]        # 401c <__isoc99_scanf@plt+0x2f6c>
+    1162:	85 c0                	test   eax,eax
+    1164:	7f 97                	jg     10fd <__isoc99_scanf@plt+0x4d>
+    1166:	66 2e 0f 1f 84 00 00 	cs nop WORD PTR [rax+rax*1+0x0]
+    116d:	00 00 00 
+    1170:	48 8d 3d c9 0f 00 00 	lea    rdi,[rip+0xfc9]        # 2140 <__isoc99_scanf@plt+0x1090>
+    1177:	e8 04 ff ff ff       	call   1080 <puts@plt>
+    117c:	48 8b 44 24 18       	mov    rax,QWORD PTR [rsp+0x18]
+    1181:	64 48 2b 04 25 28 00 	sub    rax,QWORD PTR fs:0x28
+    1188:	00 00 
+    118a:	0f 85 a7 00 00 00    	jne    1237 <__isoc99_scanf@plt+0x187>
+    1190:	48 83 c4 20          	add    rsp,0x20
+    1194:	31 c0                	xor    eax,eax
+    1196:	5b                   	pop    rbx
+    1197:	c3                   	ret
+    1198:	0f 1f 84 00 00 00 00 	nop    DWORD PTR [rax+rax*1+0x0]
+    119f:	00 
+    11a0:	81 7c 24 03 61 63 6b 	cmp    DWORD PTR [rsp+0x3],0x6b6361
+    11a7:	00 
+    11a8:	0f 85 74 ff ff ff    	jne    1122 <__isoc99_scanf@plt+0x72>
+    11ae:	31 c0                	xor    eax,eax
+    11b0:	e8 fb 01 00 00       	call   13b0 <__isoc99_scanf@plt+0x300>
+    11b5:	8b 15 61 2e 00 00    	mov    edx,DWORD PTR [rip+0x2e61]        # 401c <__isoc99_scanf@plt+0x2f6c>
+    11bb:	83 05 4e 2e 00 00 01 	add    DWORD PTR [rip+0x2e4e],0x1        # 4010 <__isoc99_scanf@plt+0x2f60>
+    11c2:	85 d2                	test   edx,edx
+    11c4:	7e aa                	jle    1170 <__isoc99_scanf@plt+0xc0>
+    11c6:	8b 05 4c 2e 00 00    	mov    eax,DWORD PTR [rip+0x2e4c]        # 4018 <__isoc99_scanf@plt+0x2f68>
+    11cc:	85 c0                	test   eax,eax
+    11ce:	0f 8e 29 ff ff ff    	jle    10fd <__isoc99_scanf@plt+0x4d>
+    11d4:	31 c0                	xor    eax,eax
+    11d6:	e8 55 01 00 00       	call   1330 <__isoc99_scanf@plt+0x280>
+    11db:	8b 05 3b 2e 00 00    	mov    eax,DWORD PTR [rip+0x2e3b]        # 401c <__isoc99_scanf@plt+0x2f6c>
+    11e1:	e9 7c ff ff ff       	jmp    1162 <__isoc99_scanf@plt+0xb2>
+    11e6:	66 2e 0f 1f 84 00 00 	cs nop WORD PTR [rax+rax*1+0x0]
+    11ed:	00 00 00 
+    11f0:	81 7c 24 03 65 6e 64 	cmp    DWORD PTR [rsp+0x3],0x646e65
+    11f7:	00 
+    11f8:	0f 85 31 ff ff ff    	jne    112f <__isoc99_scanf@plt+0x7f>
+    11fe:	31 c0                	xor    eax,eax
+    1200:	e8 4b 02 00 00       	call   1450 <__isoc99_scanf@plt+0x3a0>
+    1205:	eb ae                	jmp    11b5 <__isoc99_scanf@plt+0x105>
+    1207:	80 7c 24 04 00       	cmp    BYTE PTR [rsp+0x4],0x0
+    120c:	0f 85 2a ff ff ff    	jne    113c <__isoc99_scanf@plt+0x8c>
+    1212:	31 c0                	xor    eax,eax
+    1214:	e8 b7 02 00 00       	call   14d0 <__isoc99_scanf@plt+0x420>
+    1219:	eb 9a                	jmp    11b5 <__isoc99_scanf@plt+0x105>
+    121b:	80 7c 24 04 00       	cmp    BYTE PTR [rsp+0x4],0x0
+    1220:	0f 85 23 ff ff ff    	jne    1149 <__isoc99_scanf@plt+0x99>
+    1226:	48 8d 3d 67 0e 00 00 	lea    rdi,[rip+0xe67]        # 2094 <__isoc99_scanf@plt+0xfe4>
+    122d:	e8 4e fe ff ff       	call   1080 <puts@plt>
+    1232:	e9 45 ff ff ff       	jmp    117c <__isoc99_scanf@plt+0xcc>
+    1237:	e8 54 fe ff ff       	call   1090 <__stack_chk_fail@plt>
+    123c:	0f 1f 40 00          	nop    DWORD PTR [rax+0x0]
+    1240:	f3 0f 1e fa          	endbr64
+    1244:	31 ed                	xor    ebp,ebp
+    1246:	49 89 d1             	mov    r9,rdx
+    1249:	5e                   	pop    rsi
+    124a:	48 89 e2             	mov    rdx,rsp
+    124d:	48 83 e4 f0          	and    rsp,0xfffffffffffffff0
+    1251:	50                   	push   rax
+    1252:	54                   	push   rsp
+    1253:	45 31 c0             	xor    r8d,r8d
+    1256:	31 c9                	xor    ecx,ecx
+    1258:	48 8d 3d 61 fe ff ff 	lea    rdi,[rip+0xfffffffffffffe61]        # 10c0 <__isoc99_scanf@plt+0x10>
+    125f:	ff 15 73 2d 00 00    	call   QWORD PTR [rip+0x2d73]        # 3fd8 <__isoc99_scanf@plt+0x2f28>
+    1265:	f4                   	hlt
+    1266:	66 2e 0f 1f 84 00 00 	cs nop WORD PTR [rax+rax*1+0x0]
+    126d:	00 00 00 
+    1270:	48 8d 3d a9 2d 00 00 	lea    rdi,[rip+0x2da9]        # 4020 <__isoc99_scanf@plt+0x2f70>
+    1277:	48 8d 05 a2 2d 00 00 	lea    rax,[rip+0x2da2]        # 4020 <__isoc99_scanf@plt+0x2f70>
+    127e:	48 39 f8             	cmp    rax,rdi
+    1281:	74 15                	je     1298 <__isoc99_scanf@plt+0x1e8>
+    1283:	48 8b 05 56 2d 00 00 	mov    rax,QWORD PTR [rip+0x2d56]        # 3fe0 <__isoc99_scanf@plt+0x2f30>
+    128a:	48 85 c0             	test   rax,rax
+    128d:	74 09                	je     1298 <__isoc99_scanf@plt+0x1e8>
+    128f:	ff e0                	jmp    rax
+    1291:	0f 1f 80 00 00 00 00 	nop    DWORD PTR [rax+0x0]
+    1298:	c3                   	ret
+    1299:	0f 1f 80 00 00 00 00 	nop    DWORD PTR [rax+0x0]
+    12a0:	48 8d 3d 79 2d 00 00 	lea    rdi,[rip+0x2d79]        # 4020 <__isoc99_scanf@plt+0x2f70>
+    12a7:	48 8d 35 72 2d 00 00 	lea    rsi,[rip+0x2d72]        # 4020 <__isoc99_scanf@plt+0x2f70>
+    12ae:	48 29 fe             	sub    rsi,rdi
+    12b1:	48 89 f0             	mov    rax,rsi
+    12b4:	48 c1 ee 3f          	shr    rsi,0x3f
+    12b8:	48 c1 f8 03          	sar    rax,0x3
+    12bc:	48 01 c6             	add    rsi,rax
+    12bf:	48 d1 fe             	sar    rsi,1
+    12c2:	74 14                	je     12d8 <__isoc99_scanf@plt+0x228>
+    12c4:	48 8b 05 25 2d 00 00 	mov    rax,QWORD PTR [rip+0x2d25]        # 3ff0 <__isoc99_scanf@plt+0x2f40>
+    12cb:	48 85 c0             	test   rax,rax
+    12ce:	74 08                	je     12d8 <__isoc99_scanf@plt+0x228>
+    12d0:	ff e0                	jmp    rax
+    12d2:	66 0f 1f 44 00 00    	nop    WORD PTR [rax+rax*1+0x0]
+    12d8:	c3                   	ret
+    12d9:	0f 1f 80 00 00 00 00 	nop    DWORD PTR [rax+0x0]
+    12e0:	f3 0f 1e fa          	endbr64
+    12e4:	80 3d 35 2d 00 00 00 	cmp    BYTE PTR [rip+0x2d35],0x0        # 4020 <__isoc99_scanf@plt+0x2f70>
+    12eb:	75 2b                	jne    1318 <__isoc99_scanf@plt+0x268>
+    12ed:	55                   	push   rbp
+    12ee:	48 83 3d 02 2d 00 00 	cmp    QWORD PTR [rip+0x2d02],0x0        # 3ff8 <__isoc99_scanf@plt+0x2f48>
+    12f5:	00 
+    12f6:	48 89 e5             	mov    rbp,rsp
+    12f9:	74 0c                	je     1307 <__isoc99_scanf@plt+0x257>
+    12fb:	48 8b 3d 06 2d 00 00 	mov    rdi,QWORD PTR [rip+0x2d06]        # 4008 <__isoc99_scanf@plt+0x2f58>
+    1302:	e8 69 fd ff ff       	call   1070 <__cxa_finalize@plt>
+    1307:	e8 64 ff ff ff       	call   1270 <__isoc99_scanf@plt+0x1c0>
+    130c:	c6 05 0d 2d 00 00 01 	mov    BYTE PTR [rip+0x2d0d],0x1        # 4020 <__isoc99_scanf@plt+0x2f70>
+    1313:	5d                   	pop    rbp
+    1314:	c3                   	ret
+    1315:	0f 1f 00             	nop    DWORD PTR [rax]
+    1318:	c3                   	ret
+    1319:	0f 1f 80 00 00 00 00 	nop    DWORD PTR [rax+0x0]
+    1320:	f3 0f 1e fa          	endbr64
+    1324:	e9 77 ff ff ff       	jmp    12a0 <__isoc99_scanf@plt+0x1f0>
+    1329:	0f 1f 80 00 00 00 00 	nop    DWORD PTR [rax+0x0]
+    1330:	f3 0f 1e fa          	endbr64
+    1334:	48 83 ec 08          	sub    rsp,0x8
+    1338:	8b 15 d2 2c 00 00    	mov    edx,DWORD PTR [rip+0x2cd2]        # 4010 <__isoc99_scanf@plt+0x2f60>
+    133e:	bf 02 00 00 00       	mov    edi,0x2
+    1343:	31 c0                	xor    eax,eax
+    1345:	48 8d 35 b8 0c 00 00 	lea    rsi,[rip+0xcb8]        # 2004 <__isoc99_scanf@plt+0xf54>
+    134c:	e8 4f fd ff ff       	call   10a0 <__printf_chk@plt>
+    1351:	8b 0d c1 2c 00 00    	mov    ecx,DWORD PTR [rip+0x2cc1]        # 4018 <__isoc99_scanf@plt+0x2f68>
+    1357:	8b 15 bf 2c 00 00    	mov    edx,DWORD PTR [rip+0x2cbf]        # 401c <__isoc99_scanf@plt+0x2f6c>
+    135d:	31 c0                	xor    eax,eax
+    135f:	48 8d 35 5a 0d 00 00 	lea    rsi,[rip+0xd5a]        # 20c0 <__isoc99_scanf@plt+0x1010>
+    1366:	bf 02 00 00 00       	mov    edi,0x2
+    136b:	48 83 c4 08          	add    rsp,0x8
+    136f:	e9 2c fd ff ff       	jmp    10a0 <__printf_chk@plt>
+    1374:	66 66 2e 0f 1f 84 00 	data16 cs nop WORD PTR [rax+rax*1+0x0]
+    137b:	00 00 00 00 
+    137f:	90                   	nop
+    1380:	f3 0f 1e fa          	endbr64
+    1384:	69 15 82 2c 00 00 ab 	imul   edx,DWORD PTR [rip+0x2c82],0xaaaaaaab        # 4010 <__isoc99_scanf@plt+0x2f60>
+    138b:	aa aa aa 
+    138e:	8b 05 80 2c 00 00    	mov    eax,DWORD PTR [rip+0x2c80]        # 4014 <__isoc99_scanf@plt+0x2f64>
+    1394:	8d 48 04             	lea    ecx,[rax+0x4]
+    1397:	81 c2 aa aa aa 2a    	add    edx,0x2aaaaaaa
+    139d:	81 fa 55 55 55 55    	cmp    edx,0x55555555
+    13a3:	0f 42 c1             	cmovb  eax,ecx
+    13a6:	c3                   	ret
+    13a7:	66 0f 1f 84 00 00 00 	nop    WORD PTR [rax+rax*1+0x0]
+    13ae:	00 00 
+    13b0:	f3 0f 1e fa          	endbr64
+    13b4:	48 83 ec 08          	sub    rsp,0x8
+    13b8:	ba 08 00 00 00       	mov    edx,0x8
+    13bd:	bf 02 00 00 00       	mov    edi,0x2
+    13c2:	31 c0                	xor    eax,eax
+    13c4:	48 8d 35 4a 0c 00 00 	lea    rsi,[rip+0xc4a]        # 2015 <__isoc99_scanf@plt+0xf65>
+    13cb:	83 2d 46 2c 00 00 08 	sub    DWORD PTR [rip+0x2c46],0x8        # 4018 <__isoc99_scanf@plt+0x2f68>
+    13d2:	e8 c9 fc ff ff       	call   10a0 <__printf_chk@plt>
+    13d7:	8b 05 3b 2c 00 00    	mov    eax,DWORD PTR [rip+0x2c3b]        # 4018 <__isoc99_scanf@plt+0x2f68>
+    13dd:	85 c0                	test   eax,eax
+    13df:	7e 57                	jle    1438 <__isoc99_scanf@plt+0x388>
+    13e1:	69 05 25 2c 00 00 ab 	imul   eax,DWORD PTR [rip+0x2c25],0xaaaaaaab        # 4010 <__isoc99_scanf@plt+0x2f60>
+    13e8:	aa aa aa 
+    13eb:	8b 15 23 2c 00 00    	mov    edx,DWORD PTR [rip+0x2c23]        # 4014 <__isoc99_scanf@plt+0x2f64>
+    13f1:	bf 02 00 00 00       	mov    edi,0x2
+    13f6:	48 8d 35 e3 0c 00 00 	lea    rsi,[rip+0xce3]        # 20e0 <__isoc99_scanf@plt+0x1030>
+    13fd:	8d 4a 04             	lea    ecx,[rdx+0x4]
+    1400:	05 aa aa aa 2a       	add    eax,0x2aaaaaaa
+    1405:	3d 55 55 55 55       	cmp    eax,0x55555555
+    140a:	b8 00 00 00 00       	mov    eax,0x0
+    140f:	0f 42 d1             	cmovb  edx,ecx
+    1412:	2b 15 0c 2c 00 00    	sub    edx,DWORD PTR [rip+0x2c0c]        # 4024 <__isoc99_scanf@plt+0x2f74>
+    1418:	0f 48 d0             	cmovs  edx,eax
+    141b:	29 15 fb 2b 00 00    	sub    DWORD PTR [rip+0x2bfb],edx        # 401c <__isoc99_scanf@plt+0x2f6c>
+    1421:	e8 7a fc ff ff       	call   10a0 <__printf_chk@plt>
+    1426:	c7 05 f4 2b 00 00 00 	mov    DWORD PTR [rip+0x2bf4],0x0        # 4024 <__isoc99_scanf@plt+0x2f74>
+    142d:	00 00 00 
+    1430:	48 83 c4 08          	add    rsp,0x8
+    1434:	c3                   	ret
+    1435:	0f 1f 00             	nop    DWORD PTR [rax]
+    1438:	48 8d 3d f1 0b 00 00 	lea    rdi,[rip+0xbf1]        # 2030 <__isoc99_scanf@plt+0xf80>
+    143f:	48 83 c4 08          	add    rsp,0x8
+    1443:	e9 38 fc ff ff       	jmp    1080 <puts@plt>
+    1448:	0f 1f 84 00 00 00 00 	nop    DWORD PTR [rax+rax*1+0x0]
+    144f:	00 
+    1450:	f3 0f 1e fa          	endbr64
+    1454:	48 83 ec 08          	sub    rsp,0x8
+    1458:	ba 05 00 00 00       	mov    edx,0x5
+    145d:	bf 02 00 00 00       	mov    edi,0x2
+    1462:	31 c0                	xor    eax,eax
+    1464:	48 8d 35 9d 0c 00 00 	lea    rsi,[rip+0xc9d]        # 2108 <__isoc99_scanf@plt+0x1058>
+    146b:	c7 05 af 2b 00 00 05 	mov    DWORD PTR [rip+0x2baf],0x5        # 4024 <__isoc99_scanf@plt+0x2f74>
+    1472:	00 00 00 
+    1475:	e8 26 fc ff ff       	call   10a0 <__printf_chk@plt>
+    147a:	8b 15 94 2b 00 00    	mov    edx,DWORD PTR [rip+0x2b94]        # 4014 <__isoc99_scanf@plt+0x2f64>
+    1480:	bf 02 00 00 00       	mov    edi,0x2
+    1485:	69 05 81 2b 00 00 ab 	imul   eax,DWORD PTR [rip+0x2b81],0xaaaaaaab        # 4010 <__isoc99_scanf@plt+0x2f60>
+    148c:	aa aa aa 
+    148f:	48 8d 35 4a 0c 00 00 	lea    rsi,[rip+0xc4a]        # 20e0 <__isoc99_scanf@plt+0x1030>
+    1496:	89 d1                	mov    ecx,edx
+    1498:	83 c2 04             	add    edx,0x4
+    149b:	05 aa aa aa 2a       	add    eax,0x2aaaaaaa
+    14a0:	3d 55 55 55 55       	cmp    eax,0x55555555
+    14a5:	b8 00 00 00 00       	mov    eax,0x0
+    14aa:	0f 43 d1             	cmovae edx,ecx
+    14ad:	2b 15 71 2b 00 00    	sub    edx,DWORD PTR [rip+0x2b71]        # 4024 <__isoc99_scanf@plt+0x2f74>
+    14b3:	0f 48 d0             	cmovs  edx,eax
+    14b6:	29 15 60 2b 00 00    	sub    DWORD PTR [rip+0x2b60],edx        # 401c <__isoc99_scanf@plt+0x2f6c>
+    14bc:	e8 df fb ff ff       	call   10a0 <__printf_chk@plt>
+    14c1:	c7 05 59 2b 00 00 00 	mov    DWORD PTR [rip+0x2b59],0x0        # 4024 <__isoc99_scanf@plt+0x2f74>
+    14c8:	00 00 00 
+    14cb:	48 83 c4 08          	add    rsp,0x8
+    14cf:	c3                   	ret
+    14d0:	f3 0f 1e fa          	endbr64
+    14d4:	48 83 ec 08          	sub    rsp,0x8
+    14d8:	ba 1e 00 00 00       	mov    edx,0x1e
+    14dd:	bf 02 00 00 00       	mov    edi,0x2
+    14e2:	83 05 33 2b 00 00 06 	add    DWORD PTR [rip+0x2b33],0x6        # 401c <__isoc99_scanf@plt+0x2f6c>
+    14e9:	8b 05 2d 2b 00 00    	mov    eax,DWORD PTR [rip+0x2b2d]        # 401c <__isoc99_scanf@plt+0x2f6c>
+    14ef:	48 8d 35 55 0b 00 00 	lea    rsi,[rip+0xb55]        # 204b <__isoc99_scanf@plt+0xf9b>
+    14f6:	39 d0                	cmp    eax,edx
+    14f8:	0f 4f c2             	cmovg  eax,edx
+    14fb:	ba 06 00 00 00       	mov    edx,0x6
+    1500:	89 05 16 2b 00 00    	mov    DWORD PTR [rip+0x2b16],eax        # 401c <__isoc99_scanf@plt+0x2f6c>
+    1506:	31 c0                	xor    eax,eax
+    1508:	e8 93 fb ff ff       	call   10a0 <__printf_chk@plt>
+    150d:	8b 15 01 2b 00 00    	mov    edx,DWORD PTR [rip+0x2b01]        # 4014 <__isoc99_scanf@plt+0x2f64>
+    1513:	bf 02 00 00 00       	mov    edi,0x2
+    1518:	69 05 ee 2a 00 00 ab 	imul   eax,DWORD PTR [rip+0x2aee],0xaaaaaaab        # 4010 <__isoc99_scanf@plt+0x2f60>
+    151f:	aa aa aa 
+    1522:	48 8d 35 b7 0b 00 00 	lea    rsi,[rip+0xbb7]        # 20e0 <__isoc99_scanf@plt+0x1030>
+    1529:	89 d1                	mov    ecx,edx
+    152b:	83 c2 04             	add    edx,0x4
+    152e:	05 aa aa aa 2a       	add    eax,0x2aaaaaaa
+    1533:	3d 55 55 55 55       	cmp    eax,0x55555555
+    1538:	b8 00 00 00 00       	mov    eax,0x0
+    153d:	0f 43 d1             	cmovae edx,ecx
+    1540:	2b 15 de 2a 00 00    	sub    edx,DWORD PTR [rip+0x2ade]        # 4024 <__isoc99_scanf@plt+0x2f74>
+    1546:	0f 48 d0             	cmovs  edx,eax
+    1549:	29 15 cd 2a 00 00    	sub    DWORD PTR [rip+0x2acd],edx        # 401c <__isoc99_scanf@plt+0x2f6c>
+    154f:	e8 4c fb ff ff       	call   10a0 <__printf_chk@plt>
+    1554:	c7 05 c6 2a 00 00 00 	mov    DWORD PTR [rip+0x2ac6],0x0        # 4024 <__isoc99_scanf@plt+0x2f74>
+    155b:	00 00 00 
+    155e:	48 83 c4 08          	add    rsp,0x8
+    1562:	c3                   	ret
+
+Disassembly of section .fini:
+
+0000000000001564 <.fini>:
+    1564:	f3 0f 1e fa          	endbr64
+    1568:	48 83 ec 08          	sub    rsp,0x8
+    156c:	48 83 c4 08          	add    rsp,0x8
+    1570:	c3                   	ret

@@ -1,0 +1,32 @@
+[
+  {
+    "address": "00101160",
+    "original_name": "FUN_00101160",
+    "pseudo_c": "void FUN_00101160() {\n    printf(\"--- Turn %d ---\\n\", DAT_004010);\n    printf(\"Player HP: %d | Monster HP: %d\\n\", DAT_00401c, DAT_004018);\n}"
+  },
+  {
+    "address": "00101190",
+    "original_name": "FUN_00101190",
+    "pseudo_c": "int FUN_00101190() {\n    if (DAT_004010 % 3 == 0) return 0xa;\n    return 6;\n}"
+  },
+  {
+    "address": "001011b0",
+    "original_name": "FUN_001011b0",
+    "pseudo_c": "void FUN_001011b0() {\n    DAT_004018 = DAT_004018 - 8;\n    printf(\"You attack for %d damage!\\n\", 8);\n    if (DAT_004018 <= 0) { printf(\"Monster defeated! You win!\\n\"); return; }\n    local_0 = FUN_00101190();\n    local_1 = local_0 - DAT_00401c;\n    if (local_1 < 0) local_1 = 0;\n    DAT_00401c = DAT_00401c - local_1;\n    printf(\"Monster hits you for %d damage!\\n\", local_1);\n    DAT_004020 = 0;\n}"
+  },
+  {
+    "address": "00101220",
+    "original_name": "FUN_00101220",
+    "pseudo_c": "void FUN_00101220() {\n    DAT_004020 = 5;\n    printf(\"You brace yourself, reducing next damage by %d.\\n\", DAT_004020);\n    local_0 = FUN_00101190();\n    local_1 = local_0 - DAT_004020;\n    if (local_1 < 0) local_1 = 0;\n    DAT_00401c = DAT_00401c - local_1;\n    printf(\"Monster hits you for %d damage!\\n\", local_1);\n    DAT_004020 = 0;\n}"
+  },
+  {
+    "address": "00101290",
+    "original_name": "FUN_00101290",
+    "pseudo_c": "void FUN_00101290() {\n    DAT_00401c = DAT_00401c + 6;\n    if (DAT_00401c > 30) DAT_00401c = 30;\n    printf(\"You heal %d HP.\\n\", 6);\n    local_0 = FUN_00101190();\n    local_1 = local_0 - DAT_004020;\n    if (local_1 < 0) local_1 = 0;\n    DAT_00401c = DAT_00401c - local_1;\n    printf(\"Monster hits you for %d damage!\\n\", local_1);\n    DAT_004020 = 0;\n}"
+  },
+  {
+    "address": "00101300",
+    "original_name": "FUN_00101300",
+    "pseudo_c": "int FUN_00101300() {\n    char local_10[16];\n    printf(\"Welcome to Dungeon Battle!\\n\");\n    FUN_00101160();\n    while (1) {\n        if (DAT_00401c <= 0) { printf(\"You have been defeated. Game over.\\n\"); break; }\n        if (DAT_004018 <= 0) break;\n        if (scanf(\"%15s\", local_10) != 1) break;\n        if (strcmp(local_10, \"attack\") == 0) FUN_001011b0();\n        else if (strcmp(local_10, \"defend\") == 0) FUN_00101220();\n        else if (strcmp(local_10, \"heal\") == 0) FUN_00101290();\n        else if (strcmp(local_10, \"quit\") == 0) { printf(\"You fled the dungeon.\\n\"); break; }\n        else { printf(\"Unknown command.\\n\"); DAT_004010++; continue; }\n        DAT_004010++;\n        if (DAT_00401c > 0 && DAT_004018 > 0) FUN_00101160();\n    }\n    return 0;\n}"
+  }
+]
